@@ -2,8 +2,8 @@
 # uv run --with numpy --with pillow python stars.py
 import numpy as np, sys, os
 from PIL import Image, ImageDraw, ImageFont
-W,H,CW,CH,N,SS=120,13,10,20,112,4
-FP="/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"; RAMP=" .,:;-~=+*oa#%@"; font=ImageFont.truetype(FP,16)
+W,H,CW,CH,N,SS=120,13,20,40,112,4
+FP="/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"; RAMP=" .,:;-~=+*oa#%@"; font=ImageFont.truetype(FP,32)
 def glyph(c):
     im=Image.new("L",(CW,CH));ImageDraw.Draw(im).text((CW/2,CH/2),c,255,font=font,anchor="mm");return np.asarray(im)/255
 G=np.stack([glyph(c) for c in RAMP]); BG=np.array([13,17,23.]); TAU=2*np.pi
@@ -27,7 +27,7 @@ def f_(k):
     end=1-sm(101,111,k); B=np.zeros(W*H); C=np.tile(WHITE,(W*H,1)); on=tt<=k; fl=np.where(on,np.exp(-np.maximum(k-tt,0)/1.6),0); m=np.where(on,np.minimum(1,mg*(.82+.18*np.sin(TAU*(tw+fr*k/N)))+fl*.6),0)*end; B[ce]=m; C[ce]=lerp(hue,WARM,fl)
     B=B.reshape(H,W); C=C.reshape(H,W,3); B=np.where(e,.30+.34*on.mean()*end,B); C=np.where((e)[...,None],np.array([190,205,240.]),C); im=put(np.clip((B**.8*14.99).astype(int),0,14),C,.42+.58*np.clip(B*1.25,0,1))
     s="init" if k<9 else dt.datetime.fromtimestamp(a+(min(k,92)-8)/84*(z-a),dt.timezone(dt.timedelta(hours=-5))).strftime("%b %Y").lower(); fd=end if k>=9 else min(1,k/3)
-    ImageDraw.Draw(im).text((CW,(H-1)*CH+CH/2-3),s,tuple((BG+(np.array([160,170,184.])-BG)*fd).astype(int)),font=font,anchor="lm"); return im
+    ImageDraw.Draw(im).text((CW,(H-1)*CH+CH/2-6),s,tuple((BG+(np.array([160,170,184.])-BG)*fd).astype(int)),font=font,anchor="lm"); return im
 if __name__=="__main__":
-    print(n); os.makedirs("frames",exist_ok=True)
-    for k in range(N): f_(k).save(f"frames/{k:03}.png",compress_level=1)
+    os.makedirs("frames",exist_ok=True); FR=200      # 8 seconds at 25 frames a second
+    for i in ([int(x) for x in sys.argv[1:]] or range(FR)): f_(i*N/FR).save(f"frames/{i:03}.png",compress_level=1)
