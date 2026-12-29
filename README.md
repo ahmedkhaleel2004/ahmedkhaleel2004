@@ -1,5 +1,5 @@
-# ahmed khaleel
+# Ahmed Khaleel
 
-i made [gitdiagram](https://gitdiagram.com).
+I made [GitDiagram](https://gitdiagram.com), which turns any GitHub repo into a diagram. Now I'm building other things.
 
-links: [website](https://ahmedkhaleel.com) - [X](https://x.com/ahmedkhaleel04) - [LinkedIn](https://www.linkedin.com/in/ahmedkhaleel2004/)
+Links: [Website](https://ahmedkhaleel.com) - [X](https://x.com/ahmedkhaleel04) - [LinkedIn](https://www.linkedin.com/in/ahmedkhaleel2004/)
