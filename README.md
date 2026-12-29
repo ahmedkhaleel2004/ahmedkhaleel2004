@@ -1,4 +1,4 @@
-<img src="black-hole.gif" alt="A black hole, in ASCII" width="100%">
+<img src="stars.gif" alt="init" width="100%">
 
 # Ahmed Khaleel
 
